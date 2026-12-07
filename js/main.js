@@ -55,7 +55,7 @@ let L=localStorage.getItem('tp-lang')||'en';
 const $=(s,r=document)=>r.querySelector(s),t=k=>T[L][k],nm=(e,a)=>(L=='en'?e:a);
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const smooth=y=>window.__ls?window.__ls.scrollTo(y):scrollTo({top:y,behavior:RM?'auto':'smooth'});
-const LG=()=>`<img class="le dk" src="assets/logo/emblem.png" alt=""><img class="lw dk" src="assets/logo/word-${L}.png" alt=""><img class="le lt" src="assets/logo/emblem-light.png" alt=""><img class="lw lt" src="assets/logo/word-${L}-light.png" alt="">`;
+const LG=()=>`<img class="le" src="assets/logo/emblem.png" alt=""><img class="lw" src="assets/logo/word-${L}.png" alt="">`;
 const page=location.pathname.split('/').pop()||'index.html';
 const nav=[['index.html','home'],['scopes.html','scopes'],['process.html','process'],['contact.html','contact']];
 document.body.classList.toggle('home',page=='index.html'||page=='');
@@ -180,7 +180,7 @@ apply();document.querySelectorAll('video').forEach(v=>vio.observe(v));
 (function(){const ld=$('#ld'),R=document.documentElement;if(!ld){R.classList.remove('ld-on');return}
  if(!R.classList.contains('ld-on')){ld.remove();return}
  window.__ls&&__ls.stop();
- if(L=='ar'){const w=$('.lw0');if(w)w.src='assets/logo/word-ar-light.png'}
+ if(L=='ar'){const w=$('.lw0');if(w)w.src='assets/logo/word-ar.png'}
  const lp=$('#lp'),bar=$('#lbar');let loaded=document.readyState=='complete';addEventListener('load',()=>loaded=true);const t0=performance.now();let off=false;
  const end=()=>{if(off)return;off=true;ld.classList.add('done');try{sessionStorage.tpL=1}catch(e){}setTimeout(()=>{ld.remove();R.classList.remove('ld-on');window.__ls&&__ls.start()},1000)};
  const tick=()=>{if(off)return;let v=Math.min((performance.now()-t0)/1600,1)*100;if(!loaded)v=Math.min(v,92);lp.textContent=Math.round(v);bar.style.transform=`scaleX(${v/100})`;v>=100?end():requestAnimationFrame(tick)};
